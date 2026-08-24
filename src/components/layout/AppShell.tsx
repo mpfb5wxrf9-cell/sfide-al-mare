@@ -63,7 +63,7 @@ export function AppShell({
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        <main className="flex-1 pb-28 md:pb-10 px-4 sm:px-6 md:px-10 pt-6 md:pt-10 max-w-3xl w-full mx-auto md:mx-0">
+        <main className="flex-1 pb-28 md:pb-10 px-5 sm:px-7 md:px-10 pt-6 md:pt-10 max-w-3xl w-full mx-auto md:mx-0">
           {children}
         </main>
       </div>

@@ -43,15 +43,18 @@ export function ChallengesScreen() {
         </Button>
       </header>
 
-      <div className="flex gap-2 mb-5 overflow-x-auto no-scrollbar pb-1">
-        <Chip active={filter === "all"} onClick={() => setFilter("all")}>
-          Tutte
-        </Chip>
-        {CATEGORY_ORDER.map((cat) => (
-          <Chip key={cat} active={filter === cat} color={CATEGORY_META[cat].color} onClick={() => setFilter(cat)}>
-            {CATEGORY_META[cat].label}
+      <div className="relative mb-5">
+        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 pr-8">
+          <Chip active={filter === "all"} onClick={() => setFilter("all")}>
+            Tutte
           </Chip>
-        ))}
+          {CATEGORY_ORDER.map((cat) => (
+            <Chip key={cat} active={filter === cat} color={CATEGORY_META[cat].color} onClick={() => setFilter(cat)}>
+              {CATEGORY_META[cat].label}
+            </Chip>
+          ))}
+        </div>
+        <div className="pointer-events-none absolute right-0 top-0 bottom-1 w-8 bg-gradient-to-l from-[var(--color-bg)] to-transparent" />
       </div>
 
       {visible.length === 0 && (
@@ -74,33 +77,37 @@ export function ChallengesScreen() {
             <motion.div
               layout
               key={c.id}
-              className="flex items-center gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/80 px-4 py-3.5"
+              className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]/80 px-4 py-3.5"
               style={{ opacity: c.active ? 1 : 0.5 }}
             >
-              <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: meta.color }} />
-              <div className="flex-1 min-w-0">
-                <p className="text-[14.5px] leading-snug">{c.text}</p>
-                <p className="text-xs text-[var(--color-mute)] mt-0.5">{meta.label}</p>
+              <div className="flex items-start gap-2.5 mb-3">
+                <span className="w-2 h-2 rounded-full shrink-0 mt-[7px]" style={{ backgroundColor: meta.color }} />
+                <p className="flex-1 text-[14.5px] leading-snug">{c.text}</p>
               </div>
-              <button
-                role="switch"
-                aria-checked={c.active}
-                onClick={() => updateChallenge(c.id, { active: !c.active })}
-                className="relative shrink-0 w-9 h-5 rounded-full transition-colors cursor-pointer"
-                style={{ backgroundColor: c.active ? "var(--color-coral)" : "rgba(255,255,255,0.12)" }}
-                aria-label={c.active ? "Disattiva sfida" : "Attiva sfida"}
-              >
-                <span
-                  className="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform"
-                  style={{ transform: c.active ? "translateX(16px)" : "translateX(0)" }}
-                />
-              </button>
-              <IconButton size={34} onClick={() => setEditing(c)} aria-label="Modifica sfida">
-                <PencilSimple size={15} />
-              </IconButton>
-              <IconButton size={34} variant="danger" onClick={() => setToDelete(c)} aria-label="Elimina sfida">
-                <Trash size={15} />
-              </IconButton>
+              <div className="flex items-center justify-between gap-3 pl-[18px]">
+                <span className="text-xs text-[var(--color-mute)]">{meta.label}</span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    role="switch"
+                    aria-checked={c.active}
+                    onClick={() => updateChallenge(c.id, { active: !c.active })}
+                    className="relative shrink-0 w-9 h-5 rounded-full transition-colors cursor-pointer"
+                    style={{ backgroundColor: c.active ? "var(--color-coral)" : "rgba(255,255,255,0.12)" }}
+                    aria-label={c.active ? "Disattiva sfida" : "Attiva sfida"}
+                  >
+                    <span
+                      className="absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white transition-transform"
+                      style={{ transform: c.active ? "translateX(16px)" : "translateX(0)" }}
+                    />
+                  </button>
+                  <IconButton size={34} onClick={() => setEditing(c)} aria-label="Modifica sfida">
+                    <PencilSimple size={15} />
+                  </IconButton>
+                  <IconButton size={34} variant="danger" onClick={() => setToDelete(c)} aria-label="Elimina sfida">
+                    <Trash size={15} />
+                  </IconButton>
+                </div>
+              </div>
             </motion.div>
           );
         })}
