@@ -55,7 +55,7 @@ export function OnboardingFlow() {
     <div className="min-h-dvh flex flex-col relative">
       <BackgroundAmbient />
       {step !== "intro" && (
-        <div className="px-6 pt-6 flex items-center gap-3">
+        <div className="px-6 pt-[max(1.5rem,env(safe-area-inset-top))] flex items-center gap-3">
           <button
             onClick={goBack}
             className="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center cursor-pointer active:scale-90 transition-transform"

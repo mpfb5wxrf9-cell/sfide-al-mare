@@ -68,7 +68,7 @@ export function DrawOverlay({
   return (
     <div className="fixed inset-0 z-50 bg-[var(--color-bg)] overflow-y-auto">
       <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full bg-[var(--color-coral)]/14 blur-[140px] pointer-events-none" />
-      <div className="relative max-w-2xl mx-auto px-5 sm:px-8 py-10 pb-32">
+      <div className="relative max-w-2xl mx-auto px-5 sm:px-8 pt-[max(2.5rem,env(safe-area-inset-top))] pb-32">
         <div className="text-center mb-8">
           <p className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--color-coral-hi)] mb-2">
             {allSettled ? "Sfide del giorno" : "Estrazione in corso"}
