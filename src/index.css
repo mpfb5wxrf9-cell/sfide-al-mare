@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "system-ui", sans-serif;
+  --font-body: "Manrope", "system-ui", sans-serif;
+
+  --color-ink: #080b10;
+  --color-bg: #0a0f16;
+  --color-bg-soft: #0d141d;
+  --color-surface: #121a24;
+  --color-surface-hi: #182330;
+  --color-border: rgba(244, 241, 234, 0.09);
+  --color-border-hi: rgba(244, 241, 234, 0.16);
+
+  --color-sand: #f3ede1;
+  --color-sand-dim: #a8afb8;
+  --color-mute: #7c8794;
+
+  --color-coral: #ff6b4a;
+  --color-coral-hi: #ff8a68;
+  --color-coral-dim: #b5442e;
+  --color-gold: #f4b740;
+  --color-teal: #2fd6c6;
+  --color-teal-dim: #1b7d74;
+  --color-berry: #ff4d7e;
+  --color-success: #34d399;
+  --color-danger: #f2545b;
+
+  --shadow-glow-coral: 0 0 0 1px rgba(255, 107, 74, 0.25), 0 12px 32px -8px rgba(255, 107, 74, 0.45);
+  --shadow-glow-teal: 0 0 0 1px rgba(47, 214, 198, 0.22), 0 12px 32px -8px rgba(47, 214, 198, 0.35);
+  --shadow-card: 0 1px 0 rgba(255,255,255,0.04) inset, 0 20px 40px -24px rgba(0,0,0,0.6);
+
+  --animate-shimmer: shimmer 2.4s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-sand);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  min-height: 100dvh;
+  position: relative;
+  isolation: isolate;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(255, 107, 74, 0.35);
+}
+
+/* Custom scrollbar for desktop polish */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 241, 234, 0.12);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 241, 234, 0.22);
+  background-clip: content-box;
+}
+
+/* Film-grain overlay, used behind the app content */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

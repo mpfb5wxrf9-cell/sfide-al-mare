@@ -1,0 +1,14 @@
+{
+  "name": "Sfide al Mare",
+  "short_name": "Sfide al Mare",
+  "description": "Sfide giornaliere per il gruppo, da fare al mare",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0A0F16",
+  "theme_color": "#0A0F16",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
